@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CebuCycleHub | Waste-to-Value Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">♻</div><div><strong>CebuCycleHub</strong><small>HUB MANAGEMENT</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <nav id="navigation">
+      <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item" data-page="waste"><span>♻</span> Waste Records</button>
+      <button class="nav-item" data-page="pickups"><span>▣</span> Pickup Scheduling</button>
+      <button class="nav-item" data-page="qr"><span>▦</span> QR Tracking</button>
+      <button class="nav-item" data-page="rewards"><span>★</span> Citizen Rewards</button>
+      <button class="nav-item" data-page="mrf"><span>⌂</span> Recycling & MRF</button>
+      <button class="nav-item" data-page="compost"><span>♧</span> BSF Composting</button>
+      <button class="nav-item" data-page="carbon"><span>◉</span> Carbon & ESG</button>
+      <button class="nav-item" data-page="reports"><span>▤</span> Reports & Analytics</button>
+      <button class="nav-item" data-page="users"><span>♙</span> User Management</button>
+      <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="side-user"><div class="avatar" id="sideAvatar">SF</div><div><b id="sideUserName">Steven Fortuna</b><small id="sideUserRole">Administrator</small></div></div><button class="nav-item logout-nav" id="logoutBtn"><span>⇥</span> Log out</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div class="crumb">Workspace <span>/</span> <b id="pageName">Dashboard</b></div><div class="top-actions"><span class="status"><i></i> System operational</span><button class="icon-btn" id="notificationBtn" title="Notifications">♧<em></em></button><button class="top-logout" id="topLogoutBtn" type="button">⇥ Log out</button><div class="top-profile">SF</div></div></header>
+    <section class="content" id="pageContent"></section>
+    <footer>© 2026 CebuCycleHub · Turning trash into traceable value <span>Bin al iw, Cebu City</span></footer>
+  </main>
+</div>
+<div class="login-screen" id="loginScreen" style="display:flex">
+  <div class="login-card">
+    <div class="brand-mark login-mark">♻</div>
+    <div class="eyebrow">CEBUCYCLEHUB</div>
+    <h1>Welcome back</h1><p>Sign in to manage your waste-to-value operations.</p>
+    <form id="loginForm">
+      <div class="field"><label>Email address</label><input id="loginEmail" type="email" placeholder="Enter your email" required></div>
+      <div class="field"><label>Password</label><input id="loginPassword" type="password" placeholder="Enter your password" required></div>
+      <button class="btn btn-primary login-submit">Sign in</button>
+      <div class="login-error" id="loginError"></div>
+    </form>
+    <p class="auth-switch">A resident of an eligible barangay? <button type="button" id="showRegisterBtn">Register here</button></p>
+    <div class="demo-credentials"><b>Administrator access</b><br>Email: admin@cebucycle.ph<br>Password: admin123<br><small>Resident accounts are registration records only. Only the administrator can enter the management dashboard.</small></div>
+    <form id="registerForm" style="display:none">
+      <div class="field"><label>Full name</label><input id="regName" required maxlength="100" placeholder="First name and surname"></div>
+      <div class="field"><label>Email address</label><input id="regEmail" type="email" required placeholder="Enter your email"></div>
+      <div class="field"><label>Barangay</label><select id="regBarangay" required><option value="">Select your barangay</option><option>Barangay Binaliw 1</option><option>Barangay Binaliw 2</option><option>Barangay Binaliw 3</option><option>Barangay Agpasan</option><option>Barangay Mansawa</option><option>Barangay Santa Ana</option><option>Barangay Campo</option><option>Barangay Kainsikan</option></select></div>
+      <button class="btn btn-primary login-submit" type="submit">Submit registration</button>
+      <div class="login-error" id="registerError"></div>
+      <p class="auth-switch">Already registered? <button type="button" id="showLoginBtn">Back to login</button></p>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+<script src="js/app.js"></script>
+</body></html>
